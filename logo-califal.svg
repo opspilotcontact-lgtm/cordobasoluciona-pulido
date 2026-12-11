@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 96" width="580" height="96" role="img" aria-label="Córdoba Soluciona">
+  <g>
+    <path d="M6 96V54A42 42 0 1 1 90 54V96H78V56A30 30 0 1 0 18 56V96Z" fill="#3F7A4C"/>
+    <path d="M12 56A36 36 0 1 1 84 56" fill="none" stroke="#FBFAF5" stroke-width="12"/>
+    <path d="M12 56A36 36 0 1 1 84 56" fill="none" stroke="#B4482F" stroke-width="12" stroke-dasharray="9.4 9.4"/>
+  </g>
+  <text x="112" y="66" font-family="'Young Serif', 'Iowan Old Style', Georgia, serif" font-size="44" fill="#3F7A4C">Córdoba <tspan fill="#B4482F">Soluciona</tspan></text>
+</svg>

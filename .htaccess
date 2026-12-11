@@ -1,0 +1,44 @@
+# Hostinger (Apache) · Córdoba Soluciona
+RewriteEngine On
+# HTTP -> HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# www -> sin www
+RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+AddType application/manifest+json .webmanifest
+AddType image/x-icon .ico
+# Caché de estáticos
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 week"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType application/font-woff2 "access plus 1 year"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
+# Bots que atacan el WordPress que ya no existe: 403 sin cuerpo (no gastar ancho de banda en la página 404)
+RewriteRule ^/*(xmlrpc\.php|wp-login\.php|wp-admin|wp-cron\.php|\.env|\.git) - [F,L]
+# Restos del WordPress anterior: 410 Gone para que Google los retire rápido
+RedirectMatch 410 ^/(testimonials|contact-us|about|about-us|activities|reservation|our-story|certification|testimonial|jet-ski|surfing|parasailing|feed|comments/feed|wp-content|wp-includes|wp-json)(/.*)?$
+ErrorDocument 404 /404.html
+ErrorDocument 410 /404.html
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # CSP: todo se sirve desde el propio dominio. 'unsafe-inline' porque Astro deja scripts y estilos en línea
+  # (menú, formulario, JSON-LD); WhatsApp y Telegram son enlaces, no recursos, y no les afecta.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+</IfModule>
